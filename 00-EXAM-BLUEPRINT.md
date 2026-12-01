@@ -26,10 +26,10 @@ AZ-305 publishes five skills-measured ranges. The kit uses the **midpoints norma
 
 | # | Domain | Official range | Kit weight | 55-question draw | Standalone | Case items | Bank |
 |---|---|---|---|---|---|---|---|
-| 1 | Design identity, governance, and monitoring solutions | 25-30% | 25.4% | 14 | 69 | 6 | **75** |
+| 1 | Design identity, governance, and monitoring solutions | 25-30% | 25.4% | 14 | 67 | 8 | **75** |
 | 2 | Design data storage solutions | 15-20% | 16.4% | 9 | 47 | 3 | **50** |
 | 3 | Design business continuity solutions | 10-15% | 10.9% | 6 | 36 | 4 | **40** |
-| 4 | Design infrastructure solutions | 30-35% | 30.9% | 17 | 82 | 8 | **90** |
+| 4 | Design infrastructure solutions | 30-35% | 30.9% | 17 | 84 | 6 | **90** |
 | 5 | Design security solutions | 15-20% | 16.4% | 9 | 48 | 7 | **55** |
 | | **Total** | **95-120%** | **100%** | **55** | **282** | **28** | **310** |
 
@@ -51,7 +51,7 @@ Four original cases, seven questions each. Every case pins its background panel 
 
 | Case | ID | Questions | Scenario | Domain split |
 |---|---|---|---|---|
-| 1 | `contoso-retail` | Q283-Q289 | Contoso Global Retail - 25 million customers in 60 countries, three Azure regions, inconsistent subscriptions, global low-latency storefront, regional failover, social sign-in and read-heavy catalogue | Identity 1, storage 2, infrastructure 4 |
+| 1 | `contoso-retail` | Q283-Q289 | Contoso Global Retail - 25 million customers in 60 countries, three Azure regions, inconsistent subscriptions, global low-latency storefront, regional failover, social sign-in and read-heavy catalogue | Identity 3, storage 2, infrastructure 2 |
 | 2 | `fabrikam-merger` | Q290-Q296 | Fabrikam merger - two Entra tenants, 12,000 and 1,800 users, shared applications during transition, separate help desks and security operations, central visibility without an immediate tenant merge | Identity 5, security 2 |
 | 3 | `tailwind-financial` | Q297-Q303 | Tailwind Financial - PCI DSS payment platform, customer-controlled keys with FIPS 140-2 Level 3 protection, private database paths, continuous compliance evidence, automated containment, 15-minute RPO and one-hour RTO | Security 5, continuity 2 |
 | 4 | `woodgrove-manufacturing` | Q304-Q310 | Woodgrove Manufacturing - 80 sites, on-premises shop-floor systems, ERP moving to Azure across two regions, unreliable internet, hybrid connectivity, private administration and branch file services | Infrastructure 4, continuity 2, storage 1 |
@@ -161,7 +161,7 @@ The compiler refuses to write the bank unless every gate passes:
 | Multi-answer | Stem contains *Select two* or *Select three*, and the answer count matches |
 | Uniqueness | `topic` unique, and the first 140 normalised stem characters unique |
 | Diagrams | Every `diagram=` key exists in `diagrams.js`, all twelve keys are used, and each appears at least twice |
-| Counts | 310 total, 282 standalone (69 / 47 / 36 / 82 / 48), 75 / 50 / 40 / 90 / 55 by domain, 7 per case |
+| Counts | 310 total, 282 standalone (67 / 47 / 36 / 84 / 48), 75 / 50 / 40 / 90 / 55 by domain, 7 per case |
 | Mix | Multi-answer 4.2-5.8%, diagram 8.5-11.5%, easy/medium/hard within 3 points of 10/35/55, styles within 2.5 points of 65/15/10/5/5 |
 | Tags | Every item carries at least one focus tag, and each tag has at least 12 items |
 | Duplicates | No two items share the same stem-and-topic pair |

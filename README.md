@@ -75,10 +75,10 @@ It is an independent study tool. It is not affiliated with, endorsed by, or conn
 
 | Domain | Bank | Standalone | Case items | Weight | 55-question draw | IDs |
 |---|---:|---:|---:|---|---:|---|
-| Design identity, governance, and monitoring solutions | 75 | 69 | 6 | 25-30% | 14 | Q1-Q69, Q283, Q290-Q294 |
+| Design identity, governance, and monitoring solutions | 75 | 67 | 8 | 25-30% | 14 | Q1-Q69 except Q5, Q14, plus Q283, Q288-Q294 |
 | Design data storage solutions | 50 | 47 | 3 | 15-20% | 9 | Q70-Q116, Q284-Q285, Q310 |
 | Design business continuity solutions | 40 | 36 | 4 | 10-15% | 6 | Q117-Q152, Q302-Q303, Q308-Q309 |
-| Design infrastructure solutions | 90 | 82 | 8 | 30-35% | 17 | Q153-Q234, Q286-Q289, Q304-Q307 |
+| Design infrastructure solutions | 90 | 84 | 6 | 30-35% | 17 | Q5, Q14, Q153-Q234, Q286-Q287, Q304-Q307 |
 | Design security solutions | 55 | 48 | 7 | 15-20% | 9 | Q235-Q282, Q295-Q301 |
 | **Total** | **310** | **282** | **28** | | **55** | |
 
