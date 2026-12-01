@@ -34,7 +34,7 @@ It is an independent study tool. It is not affiliated with, endorsed by, or conn
 
 ## Why this one is different
 
-**It behaves like the real exam.** Fifty-five questions drawn by domain weight (13 / 9 / 7 / 16 / 10), 131 seconds each, a running clock, flag-for-review, a question palette, and submit-on-timeout. No practice-mode shortcuts unless you ask for them.
+**It behaves like the real exam.** Fifty-five questions drawn by domain weight (14 / 9 / 6 / 17 / 9), 131 seconds each, a running clock, flag-for-review, a question palette, and submit-on-timeout. No practice-mode shortcuts unless you ask for them.
 
 **Explanations teach the decision.** Every item carries a rationale, a note on why each distractor fails, an exam tip, and the Microsoft Learn module and unit it came from.
 
@@ -75,14 +75,14 @@ It is an independent study tool. It is not affiliated with, endorsed by, or conn
 
 | Domain | Bank | Standalone | Case items | Weight | 55-question draw | IDs |
 |---|---:|---:|---:|---|---:|---|
-| Design identity, governance, and monitoring solutions | 75 | 69 | 6 | 25-30% | 13 | Q1-Q69, Q283, Q290-Q294 |
+| Design identity, governance, and monitoring solutions | 75 | 69 | 6 | 25-30% | 14 | Q1-Q69, Q283, Q290-Q294 |
 | Design data storage solutions | 50 | 47 | 3 | 15-20% | 9 | Q70-Q116, Q284-Q285, Q310 |
-| Design business continuity solutions | 40 | 36 | 4 | 10-15% | 7 | Q117-Q152, Q302-Q303, Q308-Q309 |
-| Design infrastructure solutions | 90 | 82 | 8 | 30-35% | 16 | Q153-Q234, Q286-Q289, Q304-Q307 |
-| Design security solutions | 55 | 48 | 7 | 15-20% | 10 | Q235-Q282, Q295-Q301 |
+| Design business continuity solutions | 40 | 36 | 4 | 10-15% | 6 | Q117-Q152, Q302-Q303, Q308-Q309 |
+| Design infrastructure solutions | 90 | 82 | 8 | 30-35% | 17 | Q153-Q234, Q286-Q289, Q304-Q307 |
+| Design security solutions | 55 | 48 | 7 | 15-20% | 9 | Q235-Q282, Q295-Q301 |
 | **Total** | **310** | **282** | **28** | | **55** | |
 
-The official ranges overlap and sum to 95-120%, so the kit uses the midpoints normalised to 100. The draw is deterministic per domain, so every full attempt contains 13 / 9 / 7 / 16 / 10 questions and no domain can be starved by chance. Case-study items are counted inside their primary domain.
+The official ranges overlap and sum to 95-120%, so the draw is allocated to keep every domain inside its published range at 55 questions. The draw is deterministic per domain, so every full attempt contains 14 / 9 / 6 / 17 / 9 questions and no domain can be starved by chance. Case-study items are counted inside their primary domain.
 
 **Question mix:** 40 easy (12.9%) - 101 medium (32.6%) - 169 hard (54.5%) - 16 multi-answer (5.2%) - 31 diagram-based (10.0%) - 201 scenario (64.8%) - 46 architecture (14.8%) - 16 trade-off (5.2%).
 

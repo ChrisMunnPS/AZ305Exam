@@ -26,14 +26,14 @@ AZ-305 publishes five skills-measured ranges. The kit uses the **midpoints norma
 
 | # | Domain | Official range | Kit weight | 55-question draw | Standalone | Case items | Bank |
 |---|---|---|---|---|---|---|---|
-| 1 | Design identity, governance, and monitoring solutions | 25-30% | 25% | 13 | 69 | 6 | **75** |
-| 2 | Design data storage solutions | 15-20% | 17% | 9 | 47 | 3 | **50** |
-| 3 | Design business continuity solutions | 10-15% | 13% | 7 | 36 | 4 | **40** |
-| 4 | Design infrastructure solutions | 30-35% | 28% | 16 | 82 | 8 | **90** |
-| 5 | Design security solutions | 15-20% | 17% | 10 | 48 | 7 | **55** |
+| 1 | Design identity, governance, and monitoring solutions | 25-30% | 25.4% | 14 | 69 | 6 | **75** |
+| 2 | Design data storage solutions | 15-20% | 16.4% | 9 | 47 | 3 | **50** |
+| 3 | Design business continuity solutions | 10-15% | 10.9% | 6 | 36 | 4 | **40** |
+| 4 | Design infrastructure solutions | 30-35% | 30.9% | 17 | 82 | 8 | **90** |
+| 5 | Design security solutions | 15-20% | 16.4% | 9 | 48 | 7 | **55** |
 | | **Total** | **95-120%** | **100%** | **55** | **282** | **28** | **310** |
 
-The draw uses the bank counts as weights (`floor(55 x weight / 100)` plus largest-remainder allocation), so every full attempt contains 13 / 9 / 7 / 16 / 10 questions and no domain can be starved by chance.
+The draw is weighted to keep every domain inside its published range at 55 questions, so every full attempt contains 14 / 9 / 6 / 17 / 9 questions and no domain can be starved by chance.
 
 ### What each domain covers
 
@@ -120,8 +120,8 @@ Every item carries exactly four options A-D, at least one `Correct:` letter, an 
 
 | Mode | Questions | Time | Notes |
 |---|---|---|---|
-| Full exam | 55 | 120 min | Weighted 13 / 9 / 7 / 16 / 10 |
-| Domain drill | 14 / 9 / 7 / 16 / 10 | 131 s per question | One domain, drawn from its bank |
+| Full exam | 55 | 120 min | Weighted 14 / 9 / 6 / 17 / 9 |
+| Domain drill | 14 / 9 / 6 / 17 / 9 | 131 s per question | One domain, drawn from its bank |
 | Architecture drill | 12 | 26 min | Cross-domain tag drill |
 | Security design drill | 12 | 26 min | Cross-domain tag drill |
 | Networking design drill | 12 | 26 min | Cross-domain tag drill |
