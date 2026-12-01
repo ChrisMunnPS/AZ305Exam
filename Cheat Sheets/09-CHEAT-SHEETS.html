@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ-305 cheat sheets - print pack</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #eef2f7;
+    color: #14181f;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #fff;
+    border-bottom: 1px solid #d8dee9;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .toolbar strong { font-size: .95rem; }
+  .toolbar span { font-size: .76rem; color: #4b5563; }
+  .toolbar button {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #fff;
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .toolbar button:hover { background: #115e59; }
+  .pack { padding: 18px; display: grid; gap: 18px; justify-content: center; }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 8mm;
+    background: #fff;
+    box-shadow: 0 10px 30px -18px rgba(16, 24, 40, .55);
+    border: 1px solid #e2e8f0;
+    font-size: 8pt;
+    line-height: 1.15;
+    column-count: 2;
+    column-gap: 6mm;
+    column-fill: auto;
+  }
+  h1 {
+    margin: 0 0 1.5mm;
+    padding-bottom: 1mm;
+    border-bottom: 1.4pt solid #0f766e;
+    font-size: 14.5pt;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+    column-span: all;
+  }
+  h2 {
+    margin: 0 0 .35mm;
+    padding: .7mm 0 .45mm;
+    border-bottom: .7pt solid #cbd5e1;
+    font-size: 10.2pt;
+    line-height: 1.12;
+    color: #0f766e;
+    break-after: avoid;
+  }
+  p { margin: 0 0 1.2mm; }
+  p.note {
+    margin: 1mm 0 1.5mm;
+    font-size: 7.3pt;
+    color: #4b5563;
+  }
+  code {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: .92em;
+    background: #eef2f9;
+    padding: 0 .5mm;
+    border-radius: 1mm;
+  }
+  table {
+    width: 100%;
+    margin: 0 0 1.1mm;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  thead { display: table-header-group; }
+  th {
+    padding: .6mm .95mm;
+    background: #ccfbf1;
+    border: .5pt solid #99f6e4;
+    font-size: 7.8pt;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-align: left;
+    text-transform: uppercase;
+    color: #115e59;
+  }
+  td {
+    padding: .45mm .85mm;
+    border: .5pt solid #d7deea;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  td:first-child { width: 27%; font-weight: 600; color: #0f172a; }
+  tr { break-inside: avoid; }
+  table, thead, tbody { break-inside: avoid; }
+  ul { margin: 0 0 1.2mm; padding-left: 3.4mm; }
+  li { margin: 0 0 .4mm; }
+  footer {
+    column-span: all;
+    margin-top: 1.2mm;
+    padding-top: .8mm;
+    border-top: .5pt solid #cbd5e1;
+    font-size: 6.8pt;
+    color: #6b7280;
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .pack { display: block; padding: 0; }
+    .sheet {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      break-after: page;
+    }
+    .sheet:last-of-type { break-after: auto; }
+    @page { size: A4 portrait; margin: 7mm; }
+  }
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <div><strong>AZ-305 cheat sheets</strong> &middot; <span>five sheets, one A4 page each</span></div>
+  <button type="button" onclick="window.print()">Print all five sheets</button>
+</header>
+<main class="pack">
+<article class="sheet" id="sheet-1" aria-label="Identity, governance and monitoring">
+<h1>AZ-305 cheat sheet 1/5 - Identity, governance and monitoring</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Tenant and directory choices</h2>
+<table><thead><tr><th>Need</th><th>Design</th><th>Watch out</th></tr></thead><tbody><tr><td>One organisation, one directory</td><td>Single Microsoft Entra tenant</td><td>A subscription trusts exactly one tenant</td></tr><tr><td>Merger or partner collaboration</td><td>B2B guest access, cross-tenant access settings</td><td>Guests authenticate in their home tenant</td></tr><tr><td>Consumer sign-up and custom branding</td><td>Microsoft Entra External ID</td><td>Separate from workforce tenant policy</td></tr><tr><td>Legacy LDAP, Kerberos or domain join without domain controllers</td><td>Microsoft Entra Domain Services</td><td>Managed domain; no domain admin or schema changes</td></tr></tbody></table>
+<ul><li>A tenant is the identity security boundary. Subscriptions are billing and scale boundaries inside it.</li><li>Moving a subscription to another tenant breaks role assignments, managed identities and some resource links.</li><li>Design least-privilege administration with administrative units for delegated user management.</li></ul>
+<h2>Authentication and hybrid identity</h2>
+<table><thead><tr><th>Method</th><th>Password checked</th><th>Survives an on-premises outage</th><th>Pick it when</th></tr></thead><tbody><tr><td>Password hash sync (PHS)</td><td>Entra ID</td><td>Yes</td><td>Simplest resilient sign-in; enables leaked-credential detection</td></tr><tr><td>Pass-through authentication (PTA)</td><td>On-premises agents</td><td>No</td><td>Passwords must never be stored in the cloud</td></tr><tr><td>Federation with AD FS</td><td>AD FS farm</td><td>No</td><td>Third-party MFA, smart cards, or strict on-premises authentication</td></tr></tbody></table>
+<ul><li>Connect Sync handles complex transformations, multiple forests, and password, group and device writeback. Cloud Sync is a lightweight provisioning agent for simple multi-forest sync and password writeback.</li><li>Seamless SSO uses the AZUREADSSOACC computer account. Password writeback is required before SSPR can change an on-premises password.</li><li>Prefer PHS plus SSPR and Conditional Access unless a requirement explicitly forces PTA or federation.</li></ul>
+<h2>Access policy</h2>
+<ul><li>Conditional Access is the policy engine: evaluate user, group, device, location, application and risk, then require MFA, a compliant device, an approved client app, or block.</li><li>Use report-only mode to measure impact before enforcing a policy.</li><li>PIM makes privileged roles eligible and time-bound, with approval, MFA and access reviews.</li><li>Identity Protection supplies user and sign-in risk; pair risk policies with Conditional Access rather than relying on risk alone.</li><li>Workload identities: use a managed identity or workload identity federation. Avoid stored client secrets.</li></ul>
+<h2>Governance hierarchy</h2>
+<table><thead><tr><th>Control</th><th>Scope</th><th>Purpose</th><th>It does not</th></tr></thead><tbody><tr><td>Management group</td><td>Tenant root and below</td><td>Group subscriptions for inherited policy and RBAC</td><td>Bill or isolate resources</td></tr><tr><td>Subscription</td><td>One billing and quota boundary</td><td>Scale, cost and separation</td><td>Isolate users by itself</td></tr><tr><td>Resource group</td><td>Lifecycle container</td><td>Deploy, tag, lock and scope RBAC</td><td>Let a resource belong to two groups</td></tr><tr><td>Azure Policy</td><td>Management group to resource</td><td>Enforce or audit configuration</td><td>Grant permissions</td></tr><tr><td>RBAC</td><td>Management group to resource</td><td>Grant actions on control plane</td><td>Enforce resource settings</td></tr><tr><td>Resource lock</td><td>Subscription to resource</td><td>Block delete or changes</td><td>Stop data-plane operations</td></tr></tbody></table>
+<ul><li>Management groups support six levels below the root. Keep the hierarchy shallow and map it to business units, environments or regulatory boundaries.</li><li>Policy effects: Deny, Audit, Append, Modify, DeployIfNotExists, AuditIfNotExists and Disabled. Use initiatives for a baseline and exemptions with expiry for exceptions.</li><li>Policy evaluates new and existing resources; remediation tasks fix non-compliant existing resources where the effect supports it.</li><li>RBAC is additive except for deny assignments. Use built-in roles before writing custom role definitions.</li><li>Locks are CanNotDelete or ReadOnly. A ReadOnly lock blocks updates as well as deletes.</li><li>Tags are not inherited by default. Use a Modify policy to inherit and enforce required tags for chargeback.</li><li>Azure Blueprints is retired. Use template specs, deployment stacks and landing-zone accelerators for repeatable environments.</li></ul>
+<h2>Monitoring design</h2>
+<ul><li>Azure Monitor has metrics (numeric time series), logs (Log Analytics), the activity log (control-plane events) and alerts.</li><li>Diagnostic settings send resource logs and metrics to a Log Analytics workspace, storage account, event hub or partner solution.</li><li>Centralise platform and security logs in a workspace; give application teams their own workspace only when data residency or access separation requires it.</li><li>Use metric alerts for fast signals, log alerts for queries, and activity-log alerts for service health and administrative changes.</li><li>Application Insights for distributed tracing, availability tests and dependency maps. Container Insights and VM Insights for workloads.</li><li>Network Watcher, Connection Monitor, NSG flow logs and Traffic Analytics cover connectivity and traffic visibility.</li><li>Defender for Cloud provides secure score, recommendations, regulatory compliance and workload protection plans. Continuous export feeds SIEM or long-term storage.</li></ul>
+<h2>Cost and service limits</h2>
+<ul><li>Cost Management: budgets, alerts, cost analysis, exports and showback by tag or subscription.</li><li>Reservations suit steady, predictable usage for one to three years. Savings plans are more flexible across compute. Hybrid Benefit applies existing Windows Server and SQL Server licences.</li><li>Spot VMs are cheap but evictable. Autoscale and right-sizing beat over-provisioning.</li><li>Lifecycle management moves blobs to cooler tiers; watch early-deletion charges and retrieval costs.</li></ul>
+<h2>Exam tips</h2>
+<ul><li>Policy controls configuration; RBAC controls actions; locks protect lifecycle. Do not mix them up.</li><li>The broadest governance scope is the management group, not the subscription.</li><li>A managed identity removes secrets; a service principal still needs a credential unless it uses federation.</li><li>Design monitoring before deployment: workspace, diagnostic settings, alerts and retention are architecture decisions.</li></ul>
+<footer>AZ-305 cheat sheet 1 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+<article class="sheet" id="sheet-2" aria-label="Compute and business continuity">
+<h1>AZ-305 cheat sheet 2/5 - Compute and business continuity</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Choose the compute model</h2>
+<table><thead><tr><th>Workload</th><th>Service</th><th>Why</th></tr></thead><tbody><tr><td>Lift-and-shift server, custom OS or legacy app</td><td>Azure Virtual Machines</td><td>Full control of OS, disk and network</td></tr><tr><td>Stateless web tier at scale</td><td>Virtual Machine Scale Sets</td><td>Autoscale, zones, flexible orchestration</td></tr><tr><td>Web app or API without OS management</td><td>Azure App Service</td><td>Slots, autoscale, TLS and deployment integration</td></tr><tr><td>Event-driven code with scale to zero</td><td>Azure Functions</td><td>Triggers, bindings and consumption billing</td></tr><tr><td>Microservices in containers</td><td>Azure Container Apps</td><td>KEDA scaling, revisions, Dapr integration</td></tr><tr><td>Kubernetes control and portability</td><td>Azure Kubernetes Service</td><td>Node pools, ingress, policy and GitOps</td></tr><tr><td>Simple container without orchestration</td><td>Azure Container Instances</td><td>Fast, isolated burst workloads</td></tr><tr><td>Integration workflow</td><td>Azure Logic Apps</td><td>Connectors, approvals and long-running orchestration</td></tr></tbody></table>
+<ul><li>App Service plan is the unit of compute. Scale up changes the plan; scale out adds instances. Deployment slots enable warm swap and rollback.</li><li>Functions hosting: Consumption scales to zero and has a timeout; Premium adds pre-warmed instances and virtual network integration; Dedicated runs on an App Service plan.</li><li>AKS separates the control plane from node pools. Use cluster autoscaler for nodes and horizontal pod autoscaler for pods. Workload identity replaces pod secrets.</li><li>Service Bus for reliable queues and topics, Event Grid for reactive events, Event Hubs for high-volume streaming, and Storage Queues for simple cheap messaging.</li></ul>
+<h2>Virtual machine and scale design</h2>
+<ul><li>Availability set: fault domains and update domains inside one datacenter. Availability zone: separate physical datacenters in a region. Use at least two zones for a zone-redundant design.</li><li>A regional deployment with two or more zones can reach a higher SLA than a single VM. Composite SLA is the product of the dependencies.</li><li>Proximity placement group keeps VMs close for low latency. Dedicated host gives physical-server isolation and licence control.</li><li>Spot VMs use spare capacity and can be evicted. Do not put stateful or single-instance production workloads on Spot.</li><li>Managed disks: Standard HDD, Standard SSD, Premium SSD, Premium SSD v2 and Ultra. Shared disks support clustered workloads.</li><li>Use Compute Gallery for image versioning and replication. Extensions and cloud-init handle post-deployment configuration.</li><li>Azure Arc projects on-premises and other-cloud servers into Azure for policy, monitoring and extensions.</li></ul>
+<h2>Application and integration architecture</h2>
+<ul><li>App Service: enable health check, autoscale rules, access restrictions, private endpoint and managed identity. Use staging slots and swap with warm-up.</li><li>API Management provides a gateway, policies, products, subscriptions and developer portal. Choose the tier for VNet and availability requirements.</li><li>Azure Cache for Redis: use for session state and read-heavy caching; choose clustering and geo-replication only when the requirement demands it.</li><li>Containers: scan images, sign them, use a private registry, and avoid latest tags in production.</li><li>Design for idempotency and retries. Use exponential backoff and a dead-letter queue for poison messages.</li></ul>
+<h2>Continuity vocabulary</h2>
+<table><thead><tr><th>Term</th><th>Meaning</th><th>Design consequence</th></tr></thead><tbody><tr><td>RTO</td><td>Maximum acceptable downtime</td><td>Drives warm standby, automation and runbooks</td></tr><tr><td>RPO</td><td>Maximum acceptable data loss</td><td>Drives replication frequency and backup schedule</td></tr><tr><td>SLA</td><td>Service commitment</td><td>Composite SLA multiplies across dependencies</td></tr><tr><td>Backup</td><td>Point-in-time restore copy</td><td>Recovers from corruption and deletion</td></tr><tr><td>Disaster recovery</td><td>Keeping the service available or restoring it in another region</td><td>Recovers from a regional outage</td></tr></tbody></table>
+<h2>Azure Backup</h2>
+<ul><li>Recovery Services vault for IaaS VMs, Azure Files, SQL Server in Azure and on-premises agents. Backup vault for newer workloads such as blobs, disks, AKS and PostgreSQL.</li><li>A backup policy defines schedule and retention. Use instant restore for fast disk recovery and vault tiering for long retention.</li><li>Soft delete and immutable vault protect backups from ransomware and accidental deletion. Enable both for critical data.</li><li>MARS backs up files and folders from Windows servers. MABS or DPM backs up application-aware workloads at scale.</li><li>Azure Backup is not disaster recovery. A restored VM still needs a region, network and identity plan.</li></ul>
+<h2>Azure Site Recovery and multi-region design</h2>
+<ul><li>Site Recovery replicates VMs and physical servers to a secondary region or site. A recovery plan groups machines and orders start-up, scripts and manual steps.</li><li>Test failover runs in an isolated network and does not affect replication. Planned failover has no data loss; unplanned failover has an RPO.</li><li>After failover, reprotect to resume replication back to the primary region. Commit or roll back when the failover is final.</li><li>Patterns: active-active for near-zero RTO, active-passive warm standby for fast recovery, pilot light for low cost, and backup and restore for the lowest cost and highest RTO.</li><li>Use paired regions where available, but do not assume every service fails over automatically. Know which services are zone-redundant, geo-redundant or customer-managed failover.</li><li>Data services: Azure SQL auto-failover groups, Cosmos DB multi-region writes, storage GRS or GZRS, and PostgreSQL or MySQL read replicas each have different RPO and failover behaviour.</li></ul>
+<h2>Exam tips</h2>
+<ul><li>Start from RTO and RPO, then choose the pattern and service. Do not start from the product.</li><li>Backup protects data; Site Recovery protects service availability. Most critical designs need both.</li><li>Test failover is not a production failover and does not stop replication.</li><li>Zone redundancy protects against a datacenter failure; geo-redundancy protects against a regional failure. They solve different problems.</li><li>Automation and runbooks are part of the RTO. A design that needs manual rebuilds is not a warm standby.</li></ul>
+<footer>AZ-305 cheat sheet 2 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+<article class="sheet" id="sheet-3" aria-label="Networking and connectivity">
+<h1>AZ-305 cheat sheet 3/5 - Networking and connectivity</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Topology</h2>
+<table><thead><tr><th>Pattern</th><th>Use</th><th>Key rule</th></tr></thead><tbody><tr><td>Hub and spoke</td><td>Shared firewall, DNS, Bastion and gateways in a hub</td><td>Peering is non-transitive; spokes need routes or gateway transit</td></tr><tr><td>Virtual WAN</td><td>Many branches, sites and regions with managed routing</td><td>Secured hub for firewall and routing intent</td></tr><tr><td>Flat virtual network</td><td>Small estate or tightly coupled workloads</td><td>Watch subnet and quota limits</td></tr><tr><td>Separate VNets per environment</td><td>Isolation and delegated administration</td><td>Plan address space to avoid overlap</td></tr></tbody></table>
+<ul><li>Peering connects two VNets with low latency over the Microsoft backbone. It does not transit a third VNet unless you add a gateway, firewall or route server.</li><li>Gateway transit lets spokes use the hub VPN or ExpressRoute gateway. Allow forwarded traffic and use user-defined routes for inspection.</li><li>Plan address space so on-premises, hub, spokes and future regions never overlap. Overlap blocks peering and hybrid connectivity.</li><li>Azure Virtual Network Manager can group VNets and apply connectivity and security configuration at scale.</li></ul>
+<h2>Private access and name resolution</h2>
+<table><thead><tr><th>Option</th><th>Traffic path</th><th>Source IP seen by service</th><th>Use</th></tr></thead><tbody><tr><td>Service endpoint</td><td>Azure backbone</td><td>Virtual network private IP</td><td>Simple access to PaaS; service firewall still applies</td></tr><tr><td>Private endpoint</td><td>Private IP in your subnet</td><td>Private endpoint IP</td><td>Full private access and no public exposure</td></tr><tr><td>Private Link service</td><td>Private endpoint in consumer VNet</td><td>Consumer private IP</td><td>Publish your own service privately</td></tr></tbody></table>
+<ul><li>Private endpoints need private DNS. Link the private DNS zone to every VNet that must resolve the service, including on-premises through a DNS resolver or conditional forwarder.</li><li>Disable public network access on PaaS services when private endpoints are the design.</li><li>Azure DNS hosts public zones. Private DNS zones resolve inside linked VNets. Azure DNS Private Resolver supports inbound and outbound forwarding for hybrid name resolution.</li><li>Avoid hard-coded IP addresses. Use service tags, private DNS and application security groups.</li></ul>
+<h2>Hybrid connectivity</h2>
+<ul><li>VPN Gateway: route-based is preferred. Support active-active, BGP, point-to-site and VNet-to-VNet. Policy-based is legacy and less flexible.</li><li>ExpressRoute: dedicated private connectivity through a provider. Private peering reaches VNets; Microsoft peering reaches Microsoft services. Use two circuits in diverse peering locations for resilience.</li><li>ExpressRoute FastPath improves data-path performance for supported scenarios. Global Reach connects ExpressRoute circuits across regions.</li><li>ExpressRoute plus VPN failover gives diverse paths. Test failover and routing preference.</li><li>Virtual WAN combines VPN, ExpressRoute and SD-WAN into a managed hub topology.</li><li>Latency-sensitive designs may need ExpressRoute, proximity placement, accelerated networking or local caching. Measure before committing.</li></ul>
+<h2>Load balancing and traffic distribution</h2>
+<table><thead><tr><th>Service</th><th>Layer</th><th>Scope</th><th>Best at</th></tr></thead><tbody><tr><td>Azure Load Balancer</td><td>Layer 4</td><td>Regional</td><td>TCP and UDP, internal or public, HA ports</td></tr><tr><td>Application Gateway</td><td>Layer 7</td><td>Regional</td><td>HTTP routing, TLS termination, WAF, autoscale</td></tr><tr><td>Azure Front Door</td><td>Layer 7</td><td>Global</td><td>Anycast edge, CDN, WAF, origin failover</td></tr><tr><td>Traffic Manager</td><td>DNS</td><td>Global</td><td>Priority, weighted, performance or geographic routing</td></tr><tr><td>Azure CDN</td><td>HTTP edge</td><td>Global</td><td>Static and cacheable content</td></tr></tbody></table>
+<ul><li>Front Door plus Application Gateway is a common global and regional pair. Traffic Manager chooses an endpoint by DNS; it does not proxy the data path.</li><li>Use health probes and avoid a single load balancer in one zone. Zone-redundant front ends where the service supports them.</li><li>Sticky sessions belong at the application layer. Prefer stateless services and external session state.</li></ul>
+<h2>Security and routing</h2>
+<ul><li>Network security groups are stateful allow or deny rules evaluated by priority on subnets and NICs. Default rules allow virtual network and Azure load balancer traffic and deny inbound internet.</li><li>Azure Firewall is a managed stateful firewall with FQDN filtering, threat intelligence, DNAT and forced tunnelling. Premium adds IDPS and TLS inspection.</li><li>Web Application Firewall protects HTTP workloads from OWASP, bot and custom-rule attacks. It runs on Application Gateway or Front Door.</li><li>DDoS Protection Standard adds adaptive tuning, attack analytics and cost protection. Network DDoS Protection is the baseline.</li><li>Azure Bastion provides browser or native-client RDP and SSH without public IPs on VMs. Choose the SKU for scale, custom ports and peering support.</li><li>User-defined routes override system routes. Next hops include virtual appliance, virtual network gateway, internet or none. Use route server for BGP with NVAs.</li><li>Force tunnelling sends internet-bound traffic to on-premises. It increases latency and firewall load; design the return path.</li></ul>
+<h2>Design checks</h2>
+<ul><li>Every subnet that hosts workloads needs a route plan, an NSG plan and a DNS plan.</li><li>Every hybrid path needs redundancy, a failover test and a documented routing preference.</li><li>Every private endpoint needs a matching private DNS zone link and a public-access decision.</li><li>Every global endpoint needs health probes, a failover method and a cache strategy.</li><li>Use Network Watcher, Connection Monitor and NSG flow logs to prove the design works after deployment.</li></ul>
+<h2>Exam tips</h2>
+<ul><li>Peering is not transitive. This is the most common networking design trap.</li><li>Service endpoints keep traffic on the Azure backbone but do not give a private IP. Private endpoints do.</li><li>Application Gateway is regional; Front Door is global. Traffic Manager is DNS-only.</li><li>ExpressRoute does not automatically provide internet access. Add a path for general internet egress.</li><li>Private DNS is part of the private-endpoint design, not an afterthought.</li></ul>
+<footer>AZ-305 cheat sheet 3 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+<article class="sheet" id="sheet-4" aria-label="Data storage and data platform">
+<h1>AZ-305 cheat sheet 4/5 - Data storage and data platform</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Storage account design</h2>
+<table><thead><tr><th>Account type</th><th>Services</th><th>Performance</th><th>Use</th></tr></thead><tbody><tr><td>Standard general-purpose v2</td><td>Blob, Files, Queues, Tables</td><td>Standard</td><td>Most workloads and all access tiers</td></tr><tr><td>Premium block blobs</td><td>Block blobs</td><td>Premium</td><td>Low-latency or high-transaction blob workloads</td></tr><tr><td>Premium file shares</td><td>Azure Files</td><td>Premium</td><td>SMB or NFS file shares that need low latency</td></tr><tr><td>Premium page blobs</td><td>Page blobs</td><td>Premium</td><td>Unmanaged disks and random-read scenarios</td></tr></tbody></table>
+<ul><li>A storage account sets the replication, performance and access tier defaults. Group data by region, redundancy and security requirement, not by team alone.</li><li>Enable infrastructure encryption or customer-managed keys when the requirement is double encryption or key control.</li><li>Use private endpoints, firewall rules and managed identities. Prefer Microsoft Entra authorisation over account keys.</li></ul>
+<h2>Redundancy</h2>
+<table><thead><tr><th>Option</th><th>Copies</th><th>Failure protected</th><th>Read from secondary</th><th>Use</th></tr></thead><tbody><tr><td>LRS</td><td>Three in one datacenter</td><td>Disk and server</td><td>No</td><td>Lowest cost, non-critical data</td></tr><tr><td>ZRS</td><td>Three across availability zones</td><td>Zone failure</td><td>No</td><td>Zone-resilient regional data</td></tr><tr><td>GRS</td><td>Six across two regions</td><td>Region failure</td><td>No by default</td><td>Regional disaster recovery</td></tr><tr><td>GZRS</td><td>Zone-resilient primary plus secondary region</td><td>Zone and region</td><td>No by default</td><td>Critical regional data</td></tr><tr><td>RA-GRS or RA-GZRS</td><td>As above</td><td>Region failure</td><td>Yes</td><td>Read access during a regional event</td></tr></tbody></table>
+<ul><li>Geo-replication is asynchronous. The last sync time determines the possible data loss.</li><li>Account failover is customer initiated and changes the secondary to primary. Plan DNS, application endpoints and re-replication.</li><li>Choose redundancy from durability, availability, latency and regulatory requirements. Do not default every account to GRS.</li></ul>
+<h2>Blob storage</h2>
+<ul><li>Access tiers: Hot, Cool, Cold and Archive. Archive is offline and needs rehydration before reading. Early deletion and retrieval charges apply.</li><li>Lifecycle management moves blobs between tiers and deletes them on a schedule. Use prefix and tag filters to avoid touching the wrong data.</li><li>Versioning, soft delete, snapshots and immutable storage protect against overwrite and deletion. Immutable storage supports time-based retention and legal hold.</li><li>Object replication copies blobs asynchronously between accounts, including across regions. Change feed tracks changes.</li><li>Data Lake Storage Gen2 adds hierarchical namespace and POSIX ACLs so analytics engines can read the same data efficiently.</li></ul>
+<h2>Files, queues, tables and disks</h2>
+<ul><li>Azure Files supports SMB and, on premium accounts, NFS. Identity-based authentication uses AD DS, Entra Domain Services or Entra Kerberos. Port 445 must be open or traffic must use a private endpoint.</li><li>Azure File Sync uses a sync group with one cloud endpoint and one or more server endpoints. Cloud tiering keeps hot files local and recalls cold files on demand.</li><li>Queue storage is simple messaging; Table storage is a schemaless key-value store. Both are cheap but limited.</li></ul>
+<h2>Relational data</h2>
+<table><thead><tr><th>Service</th><th>Model</th><th>Best at</th><th>Watch out</th></tr></thead><tbody><tr><td>Azure SQL Database</td><td>PaaS, single or elastic pool</td><td>Cloud-native OLTP and SaaS</td><td>Some SQL Server surface area is unavailable</td></tr><tr><td>Azure SQL Managed Instance</td><td>PaaS with near-full SQL Server compatibility</td><td>Lift-and-shift into a managed VNet</td><td>Network and maintenance constraints</td></tr><tr><td>SQL Server on Azure VM</td><td>IaaS</td><td>Full control, features and OS access</td><td>You patch, back up and design availability</td></tr><tr><td>PostgreSQL or MySQL Flexible Server</td><td>PaaS</td><td>Open-source workloads</td><td>Zone and geo options vary by region</td></tr></tbody></table>
+<ul><li>Azure SQL: choose DTU or vCore, provisioned or serverless. Hyperscale suits large and fast-growing databases. Elastic pools share resources across databases.</li><li>Availability: zone-redundant configuration for zone failure, active geo-replication for readable secondaries, and auto-failover groups for endpoint-based regional failover.</li><li>Business continuity: point-in-time restore, long-term retention, geo-restore and failover groups solve different recovery needs.</li></ul>
+<h2>Globally distributed data</h2>
+<ul><li>Cosmos DB is multi-model and globally distributed. Choose the API: NoSQL, MongoDB, Cassandra, Gremlin or Table.</li><li>Consistency levels from strongest to weakest: strong, bounded staleness, session, consistent prefix and eventual. Session is the common default.</li><li>Choose a partition key with high cardinality and even access. A hot partition limits throughput regardless of provisioned RU/s.</li><li>Provisioned throughput, autoscale and serverless are billing modes. Multi-region writes reduce write latency but require conflict resolution.</li></ul>
+<h2>Analytics and integration</h2>
+<table><thead><tr><th>Service</th><th>Role</th></tr></thead><tbody><tr><td>Azure Data Factory</td><td>Orchestrate pipelines and copy data</td></tr><tr><td>Azure Synapse Analytics</td><td>Dedicated SQL pools, serverless SQL and Spark in one workspace</td></tr><tr><td>Azure Databricks</td><td>Collaborative Spark and lakehouse engineering</td></tr><tr><td>Microsoft Fabric</td><td>SaaS analytics with OneLake, warehouses and Power BI</td></tr><tr><td>Azure Stream Analytics</td><td>Real-time stream processing with SQL-like queries</td></tr><tr><td>Event Hubs Capture</td><td>Land streaming data in storage automatically</td></tr><tr><td>Microsoft Purview</td><td>Catalogue, lineage, classification and governance</td></tr></tbody></table>
+<ul><li>Lakehouse pattern: bronze for raw data, silver for cleaned and conformed data, gold for curated business models. Store analytical data as Parquet or Delta.</li><li>Partition large tables by date or business key. Avoid small files. Use external tables and a metastore so compute can be recreated without moving data.</li><li>Separate transactional stores from analytical stores. Do not run reporting queries against the production OLTP database.</li></ul>
+<h2>Exam tips</h2>
+<ul><li>Redundancy and backup are different. GRS protects against a region failure; it does not recover a deleted or corrupted blob.</li><li>Archive is cheapest to store and most expensive to read. Check rehydration time against the RTO.</li><li>Session consistency is usually the right Cosmos DB default. Strong consistency across regions has a latency and availability cost.</li><li>Azure SQL failover groups provide a stable listener endpoint; geo-replication alone does not.</li><li>Choose the data store from access pattern, consistency, latency and scale, not from familiarity.</li></ul>
+<footer>AZ-305 cheat sheet 4 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+<article class="sheet" id="sheet-5" aria-label="Security and operations">
+<h1>AZ-305 cheat sheet 5/5 - Security and operations</h1>
+<p class="note"><em>One page. Facts snapshot 2026-11; verify current behaviour on Microsoft Learn before the exam.</em></p>
+<h2>Zero Trust</h2>
+<table><thead><tr><th>Principle</th><th>Design action</th></tr></thead><tbody><tr><td>Verify explicitly</td><td>Authenticate and authorise every request with identity, device, location and risk signals</td></tr><tr><td>Use least privilege</td><td>Just-in-time roles, scoped RBAC, managed identities and minimal network paths</td></tr><tr><td>Assume breach</td><td>Segment, encrypt, monitor, and plan containment and recovery</td></tr></tbody></table>
+<ul><li>Security is layered: identity, network, data, application and compute. A control in one layer does not compensate for a missing control in another.</li><li>Prefer platform controls and managed identities over custom code and stored secrets.</li></ul>
+<h2>Identity security</h2>
+<ul><li>Conditional Access combines signals with controls. Common controls: require MFA, require a compliant or hybrid-joined device, require an approved client app, block legacy authentication.</li><li>Use report-only mode, named locations, authentication strengths and session controls. Exclude break-glass accounts and monitor them.</li><li>PIM: eligible role assignments, approval, MFA, time-bound activation and access reviews. Separate admin accounts from daily user accounts.</li><li>Identity Protection: user and sign-in risk detections, risk policies, and risky workload identities. Investigate before automating a block.</li><li>Entitlement management: access packages, approval workflows and automatic expiry for internal and external users.</li><li>Workload identities: managed identity for Azure-hosted workloads, workload identity federation for Kubernetes and external workloads. Avoid client secrets.</li></ul>
+<h2>Network security</h2>
+<ul><li>Private endpoints place a private IP in your subnet and remove the need for public exposure. Pair every private endpoint with the correct private DNS zone.</li><li>Service endpoints keep traffic on the Azure backbone but the service still sees a virtual network source. They are not a substitute for private endpoints when public access must be disabled.</li><li>NSGs filter subnet and NIC traffic. Azure Firewall provides central FQDN filtering, threat intelligence, DNAT and forced tunnelling. Premium adds IDPS and TLS inspection.</li><li>WAF on Application Gateway or Front Door protects HTTP workloads. DDoS Protection Standard protects public endpoints.</li><li>Azure Bastion removes public RDP and SSH exposure. Just-in-time VM access opens management ports only for an approved window.</li><li>Inspect east-west and outbound traffic through a hub firewall. Use user-defined routes and a route server for BGP with network virtual appliances.</li></ul>
+<h2>Keys, secrets and encryption</h2>
+<table><thead><tr><th>Item</th><th>Service</th><th>Design note</th></tr></thead><tbody><tr><td>Secrets and connection strings</td><td>Key Vault secrets</td><td>Reference from app configuration; never commit to code</td></tr><tr><td>Encryption keys</td><td>Key Vault keys or Managed HSM</td><td>Choose HSM-backed keys when the requirement demands it</td></tr><tr><td>Certificates</td><td>Key Vault certificates</td><td>Automate renewal and rotation</td></tr><tr><td>Disk and data encryption</td><td>Platform-managed or customer-managed keys</td><td>CMK adds control and operational responsibility</td></tr></tbody></table>
+<ul><li>Key Vault authorisation: Azure RBAC or the legacy access-policy model. Pick one and be consistent.</li><li>Enable soft delete and purge protection. Without purge protection a deleted vault or key can be lost permanently.</li><li>Use private endpoints and disable public access for production vaults. Restrict who can purge and who can rotate.</li><li>Encryption in transit uses TLS. Encryption at rest uses service-side encryption; CMK and double encryption add layers. TDE protects SQL data at rest; Always Encrypted protects sensitive columns from the database engine.</li><li>Purview classifies data, applies sensitivity labels, and supports DLP, retention and eDiscovery.</li></ul>
+<h2>Threat protection and response</h2>
+<ul><li>Defender for Cloud: CSPM gives secure score, recommendations and regulatory compliance. CWPP plans protect servers, containers, storage, SQL, App Service, Key Vault, DNS and Resource Manager.</li><li>Use continuous export to send recommendations and alerts to Log Analytics or an event hub.</li><li>Microsoft Sentinel is the SIEM and SOAR layer: data connectors, analytics rules, incidents, automation playbooks and workbooks.</li><li>Ingest identity, endpoint, network and cloud logs. Tune analytics rules to reduce noise. Automate containment only after the rule is proven.</li><li>Azure Monitor diagnostic settings, the activity log and resource logs provide the evidence trail. Set retention to match regulatory and investigation needs.</li><li>Defender XDR correlates signals across identities, endpoints, email and cloud apps.</li></ul>
+<h2>Operations and resilience</h2>
+<ul><li>Use Azure Policy for configuration guardrails and Defender for Cloud for posture. Policy does not replace monitoring.</li><li>Monitor service health, resource health and planned maintenance. Subscribe to service health alerts.</li><li>Automate deployment with infrastructure as code. Store templates in source control and use what-if and staged environments.</li><li>Test restore, failover and incident response. A control that has never been tested is an assumption.</li><li>Separate production, non-production and sandbox subscriptions. Use management groups to apply different policy baselines.</li></ul>
+<h2>Exam tips</h2>
+<ul><li>Key Vault RBAC versus access policy is a common design choice; do not mix models on one vault.</li><li>A managed identity is the default answer for Azure-to-Azure authentication.</li><li>Private endpoint without private DNS is an incomplete design.</li><li>Defender for Cloud assesses posture and protects workloads; Sentinel detects and responds across the estate.</li><li>The strongest control is the one that removes the exposure, not the one that alerts on it.</li></ul>
+<footer>AZ-305 cheat sheet 5 of 5 &middot; five A4 pages &middot; unofficial study aid &middot; snapshot 2026-11</footer>
+</article>
+</main>
+</body>
+</html>
